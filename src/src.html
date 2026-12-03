@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опрос No Frizz Home Care</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, бережный, как разговор мастера с клиенткой; коротко и по делу.
+   IDEA: анкета ведёт себя как флакон, который наполняется вашими ответами.
+   PICTURE: полноэкранное фото трёх серий на старте, дальше живые карточки флаконов.
+   COLOUR and TYPE: Daily розовый #d81b74 и сиреневый, Surf бирюзовый на песке, Deep бронза; Unbounded + Manrope.
+   LAYOUT: одна спокойная колонка шагов, липкая шапка с флаконом-прогрессом, кнопки внизу. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffafc,#140d15);--card:light-dark(#ffffff,#1f1520);--soft:light-dark(#fbeef4,#2a1c2b);
+--ink:light-dark(#22121c,#f7eaf1);--mute:light-dark(#6f5a66,#bba6b3);--line:light-dark(#efdbe5,#3a2a3a);
+--pink:#d81b74;--pink2:light-dark(#d81b74,#ff5aa5);--lilac:#7c4dcc;--teal:#0d7f80;--teal2:light-dark(#0d7f80,#3cc3c4);
+--sand:light-dark(#f4e9d8,#2a2419);--bronze:light-dark(#8a5a2b,#d39a5f);
+--grad:linear-gradient(120deg,#d81b74,#9b4dd6 55%,#0d7f80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink2);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* ---------- старт ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden;background:#3a1028}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;opacity:0;transition:opacity 1.6s ease;transform:scale(1.04)}
+.slides img.on{opacity:1;transform:scale(1);transition:opacity 1.6s ease,transform 7s ease-out}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(25,6,18,.78) 0%,rgba(25,6,18,.45) 45%,rgba(25,6,18,0) 75%),linear-gradient(0deg,rgba(25,6,18,.7),rgba(25,6,18,0) 45%)}
+.hin{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;padding:clamp(24px,5vw,72px) max(5vw,18px)}
+.hin .logo{height:40px;margin-bottom:clamp(24px,7vh,90px)}
+.hin h1{font-size:clamp(30px,4.6vw,54px);max-width:16ch}
+.lead{font-size:clamp(16px,1.5vw,18px);max-width:48ch;margin:16px 0 20px;color:#fbe9f2}
+.lead2{margin-top:-8px;font-weight:700;color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.facts span{padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);font-weight:600;font-size:14px}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:900px}
+.who button{min-height:64px;padding:12px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);backdrop-filter:blur(10px);text-align:left;font-weight:700;color:#fff;transition:background .2s,transform .2s}
+.who button small{display:block;font-weight:500;opacity:.8;font-size:13px;margin-top:2px}
+.who button:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.who button.on{background:#fff;color:#7a0f43}
+.dots{display:flex;gap:6px;margin-top:22px}.dots i{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}.dots i.on{background:#fff}
+
+/* ---------- шапка анкеты ---------- */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+.top img{height:26px}.top .lw{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .top .lb{display:none}:root:not([data-theme=light]) .top .lw{display:block}}
+:root[data-theme=dark] .top .lb{display:none}:root[data-theme=dark] .top .lw{display:block}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);font-weight:600}
+.pp{font-family:Unbounded,sans-serif;font-weight:600;color:var(--pink2);font-size:14px;min-width:3.2em;text-align:right}
+.vial{position:fixed;z-index:4;top:50%;left:calc(50% + 450px);transform:translateY(-44%);width:150px;text-align:center;pointer-events:none}
+.vial svg{width:150px;height:auto;overflow:visible;filter:drop-shadow(0 24px 30px rgba(120,20,80,.22))}
+.glass{fill:light-dark(rgba(255,255,255,.65),rgba(255,255,255,.06))}
+.edge{fill:none;stroke:light-dark(rgba(60,20,45,.35),rgba(255,255,255,.35));stroke-width:2}
+.shine{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.55}
+.lq{transform:translateY(256px);transition:transform 1.2s cubic-bezier(.34,1.45,.5,1)}
+.w1{animation:wave 3.2s linear infinite}.w2{animation:wave 5.5s linear infinite reverse}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(80px)}}
+.bub circle{opacity:0;animation:bub var(--d) ease-in var(--o) infinite}
+@keyframes bub{0%{transform:translateY(200px) scale(.6);opacity:0}15%{opacity:.75}85%{opacity:.6}100%{transform:translateY(12px) scale(1);opacity:0}}
+.vial.pop svg{animation:pop .6s ease}
+@keyframes pop{30%{transform:scale(1.05) rotate(-2deg)}60%{transform:scale(.98) rotate(1deg)}}
+.vt b{display:block;font-family:Unbounded,sans-serif;font-size:30px;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:10px}
+.vt span{font-size:13px;color:var(--mute)}
+@media(max-width:1219px){.vial{top:auto;left:auto;right:14px;bottom:86px;transform:none;width:62px}.vial svg{width:62px}.vt b{font-size:14px;margin-top:2px}.vt span{display:none}}
+@media(max-width:979px){.vial{right:auto;left:50%;bottom:10px;transform:translateX(-50%);width:44px;z-index:6;display:flex;align-items:flex-end;gap:6px;width:auto}.vial svg{width:34px;filter:drop-shadow(0 8px 10px rgba(120,20,80,.25))}.vt b{margin:0}.nav .hint{display:none}}
+.bar{width:min(180px,28vw);height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .6s ease}
+
+/* ---------- шаги ---------- */
+main{padding:clamp(24px,4vw,48px) 0 140px}
+.step{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.kick{font-weight:700;font-size:13px;color:var(--pink2);margin-bottom:10px}
+.step h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:10px}
+.sub{color:var(--mute);margin:0 0 22px;max-width:62ch}
+.q{margin:34px 0 0}.q:first-of-type{margin-top:8px}
+.q h3{font-family:Manrope,sans-serif;font-weight:700;font-size:18px;line-height:1.35;margin-bottom:4px}
+.q p{margin:0 0 12px;color:var(--mute);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:10px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:15px;transition:all .18s}
+.chip:hover{border-color:var(--pink2)}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 6px 18px -8px var(--pink)}
+.chips.big .chip{border-radius:16px;padding:14px 18px;flex:1 1 220px;text-align:left}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;resize:vertical}
+textarea{min-height:96px}
+textarea:focus,input:focus{outline:none;border-color:var(--pink2)}
+.cnt{font-size:13px;color:var(--mute);text-align:right;margin-top:4px}
+
+/* продукты */
+.series{margin:28px 0 0;border-radius:24px;padding:18px;background:var(--soft)}
+.series.surf{background:var(--sand)}.series.deep{background:light-dark(#f1e7dd,#251c14)}
+.shead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 4px 14px}
+.shead b{font-family:Unbounded,sans-serif;font-weight:600;font-size:18px}
+.shead span{color:var(--mute);font-size:14px}
+.daily .shead b{color:var(--pink2)}.surf .shead b{color:var(--teal2)}.deep .shead b{color:var(--bronze)}
+.plist{display:grid;gap:10px}
+.prod{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:10px 14px 10px 10px;border:1.5px solid transparent;transition:border-color .2s}
+.prod.done{border-color:color-mix(in srgb,var(--pink) 35%,transparent)}
+.prod img{width:84px;height:84px;object-fit:contain;border-radius:12px;background:#fff;transition:transform .3s}
+.prod:hover img{transform:scale(1.08)}
+.pn{font-weight:700;line-height:1.25}.pd{font-size:13px;color:var(--mute);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg button{min-height:40px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line);background:transparent;font-size:13px;font-weight:600;line-height:1.15}
+.seg button.on{color:#fff;border-color:transparent}
+.seg button.on[data-v=r]{background:var(--pink)}.seg button.on[data-v=t]{background:var(--lilac)}
+.seg button.on[data-v=k]{background:var(--teal)}.seg button.on[data-v=n]{background:#7b7280}
+.mini{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.link{background:none;border:0;color:var(--pink2);font-weight:700;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+
+/* звёзды и шкалы */
+.rate{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:16px;padding:8px 14px 8px 8px;margin-bottom:8px}
+.rate img{width:56px;height:56px;object-fit:contain;background:#fff;border-radius:10px}
+.stars{display:flex;gap:2px}
+.stars button{width:40px;height:44px;border:0;background:none;padding:0;color:var(--line);font-size:30px;line-height:1;transition:transform .15s,color .15s}
+.stars button.on{color:#f2a51a}.stars button:hover{transform:scale(1.15)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.pick button{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:8px;font-size:12.5px;font-weight:600;line-height:1.2;min-height:44px}
+.pick button img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:10px;margin-bottom:6px}
+.pick button.on{border-color:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 25%,transparent)}
+.pick button.none{display:grid;place-items:center;color:var(--mute)}
+.nps{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px}
+.nps button{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.nps button.on{background:var(--grad);color:#fff;border-color:transparent}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+
+/* низ */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.nav .wrap{display:flex;gap:10px;align-items:center;padding-block:12px}
+.btn{min-height:52px;padding:0 26px;border-radius:99px;border:0;font-weight:700;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.go{background:var(--grad);color:#fff;margin-left:auto;box-shadow:0 10px 26px -12px #d81b74;transition:transform .2s,opacity .2s}
+.btn.go:hover{transform:translateY(-2px)}
+.btn.go[disabled]{opacity:.4;transform:none;cursor:not-allowed}
+.btn.back{background:transparent;border:1.5px solid var(--line)}
+.hint{font-size:13px;color:var(--mute)}
+.hero .btn.go{margin:20px 0 0;min-height:58px;padding:0 34px;font-size:17px}
+
+/* финал */
+.gift{position:relative;border-radius:28px;padding:clamp(22px,4vw,36px);color:#fff;background:var(--grad);overflow:hidden;margin-top:10px}
+.gift::after{content:"";position:absolute;width:320px;height:320px;right:-80px;top:-120px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.gift h3{font-size:clamp(22px,3vw,30px);margin-bottom:8px;position:relative}
+.gift p{margin:0;position:relative;max-width:52ch}
+.code{display:inline-flex;align-items:center;gap:12px;margin-top:16px;padding:10px 12px 10px 20px;border-radius:14px;background:rgba(255,255,255,.18);border:1.5px dashed rgba(255,255,255,.7);font-family:Unbounded,sans-serif;font-size:22px;letter-spacing:.04em;position:relative}
+.code button{border:0;background:#fff;color:#a0124f;border-radius:10px;font-weight:700;font-size:14px;padding:8px 14px;font-family:Manrope}
+.locked{filter:blur(7px);user-select:none;pointer-events:none}
+.ritual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.ritual a{display:block;background:var(--card);border-radius:20px;padding:12px;text-decoration:none;color:inherit;border:1.5px solid var(--line);transition:transform .2s,border-color .2s}
+.ritual a:hover{transform:translateY(-3px);border-color:var(--pink2)}
+.ritual img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:14px}
+.ritual .n{font-size:12px;font-weight:700;color:var(--pink2);margin:10px 0 2px}
+.ritual b{display:block;line-height:1.25}.ritual small{color:var(--mute)}
+.thanks{text-align:center;padding:clamp(10px,4vw,40px) 0 10px}
+.thanks h2{font-size:clamp(32px,5vw,52px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+.thanks p{font-size:clamp(17px,1.8vw,20px);max-width:56ch;margin:16px auto 0;color:var(--ink)}
+.fh{font-size:20px;margin:36px 0 4px;text-align:center}
+.note{text-align:center}
+.send{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:26px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.ok{display:none;margin-top:16px;padding:14px 18px;border-radius:16px;background:var(--soft);font-weight:600}
+.ok.on{display:block}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 16px 100px}
+
+@media(max-width:760px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .hin .logo{height:34px;margin-bottom:22vh}
+ .slides img{object-position:68% 30%}
+ .hero::after{background:linear-gradient(0deg,rgba(25,6,18,.92) 0%,rgba(25,6,18,.55) 55%,rgba(25,6,18,.1) 100%)}
+ .prod{grid-template-columns:64px minmax(0,1fr);gap:10px}.prod img{width:64px;height:64px}
+ .seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nps{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .ritual{grid-template-columns:minmax(0,1fr)}.ritual a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}.ritual .n{margin-top:0}
+ .rate{grid-template-columns:44px minmax(0,1fr)}.rate img{width:44px;height:44px}.rate .stars{grid-column:1/-1}
+ .bar{display:none}
+ .btn{padding:0 20px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="slides" aria-hidden="true">
+    <img class="on" src="__h_daily_d__" alt="">
+    <img src="__h_surf_d__" alt="">
+    <img src="__h_deep_d__" alt="">
+  </div>
+  <div class="hin">
+    <img class="logo" src="__logo_white__" alt="No Frizz">
+    <h1>Каким вы видите No Frizz Home Care?</h1>
+    <p class="lead">Полгода назад мы выпустили наш первый домашний уход — классическую линейку для волос. Совсем скоро за ней вышла Surf Life: забота о волосах и о теле. А недавно появилась Deep Repair — линия глубокой реконструкции и СПА-восстановления волос в домашних условиях, а также поддержка салонных процедур.</p><p class="lead lead2">Теперь хотим честно услышать вас: что любите, что не зашло и чего не хватает.</p>
+    <div class="facts"><span>≈ 7 минут</span><span>Анонимно: без имени и телефона</span><span>Подарок в конце</span></div>
+    <p style="font-weight:700;margin:0 0 10px">Кто вы?</p>
+    <div class="who" id="who">
+      <button data-role="opt">Оптовый партнёр<small>дистрибьютор, магазин</small></button>
+      <button data-role="salon">Салон<small>студия, бьюти-пространство</small></button>
+      <button data-role="master">Частный мастер<small>работаю с клиентами</small></button>
+      <button data-role="client">Покупаю для себя<small>пользуюсь дома</small></button>
+    </div>
+    <button class="btn go" id="start" disabled>Начать опрос</button>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><div class="wrap">
+    <img class="lb" src="__logo_black__" alt="No Frizz"><img class="lw" src="__logo_white__" alt="">
+    <div class="prog">
+      <span id="ptxt"></span>
+      <div class="bar"><i id="pbar"></i></div>
+      <b id="ppct" class="pp">0%</b>
+    </div>
+  </div></header>
+  <aside class="vial" aria-hidden="true">
+    <svg viewBox="0 0 160 264">
+      <defs>
+        <clipPath id="body"><path d="M62 46h36v16c0 9 42 14 42 42v130a22 22 0 0 1-22 22H42a22 22 0 0 1-22-22V104c0-28 42-33 42-42z"/></clipPath>
+        <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="256" x2="0" y2="60"><stop offset="0" stop-color="#d81b74"/><stop offset=".5" stop-color="#9b4dd6"/><stop offset="1" stop-color="#16a3a4"/></linearGradient>
+        <linearGradient id="cap" x1="0" x2="1"><stop offset="0" stop-color="#2b1424"/><stop offset=".5" stop-color="#5a2b4a"/><stop offset="1" stop-color="#2b1424"/></linearGradient>
+      </defs>
+      <path class="glass" d="M62 46h36v16c0 9 42 14 42 42v130a22 22 0 0 1-22 22H42a22 22 0 0 1-22-22V104c0-28 42-33 42-42z"/>
+      <g clip-path="url(#body)">
+        <g id="lq" class="lq">
+          <path class="w2" d="M-160 6q20-9 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0v300h-480z" fill="url(#lg)" opacity=".45"/>
+          <path class="w1" d="M-160 8q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0v300h-480z" fill="url(#lg)"/>
+          <g class="bub" fill="#fff">
+            <circle cx="46" cy="0" r="3.2" style="--d:4.2s;--o:0s"/><circle cx="78" cy="0" r="2.2" style="--d:3.4s;--o:1.1s"/>
+            <circle cx="104" cy="0" r="4" style="--d:5s;--o:.5s"/><circle cx="62" cy="0" r="1.8" style="--d:3s;--o:2s"/>
+            <circle cx="118" cy="0" r="2.6" style="--d:4.6s;--o:2.8s"/><circle cx="36" cy="0" r="1.6" style="--d:3.6s;--o:1.7s"/>
+            <circle cx="90" cy="0" r="3" style="--d:4.4s;--o:3.3s"/>
+          </g>
+        </g>
+      </g>
+      <path d="M34 110c0-14 10-22 20-26" class="shine"/><path d="M33 128v86" class="shine"/>
+      <path d="M62 46h36v16c0 9 42 14 42 42v130a22 22 0 0 1-22 22H42a22 22 0 0 1-22-22V104c0-28 42-33 42-42z" class="edge"/>
+      <rect x="56" y="6" width="48" height="42" rx="8" fill="url(#cap)"/><rect x="56" y="40" width="48" height="6" fill="#d81b74" opacity=".8"/>
+    </svg>
+    <div class="vt"><b id="vpct">0%</b><span>наполнено вашими ответами</span></div>
+  </aside>
+  <main><div class="wrap" id="stage"></div></main>
+  <footer>No Frizz Home Care · Kerachoice · ответы анонимны и используются только для улучшения продукции</footer>
+  <nav class="nav"><div class="wrap">
+    <button class="btn back" id="back">Назад</button>
+    <span class="hint" id="hint"></span>
+    <button class="btn go" id="next">Дальше</button>
+  </div></nav>
+</div>
+
+<script>
+{
+const ENDPOINT = "__ENDPOINT__";
+const MODE = "__MODE__"; /* site — свой хостинг (GitHub Pages): ответы уходят прямо со страницы; artifact — claude.ai: через новую вкладку */
+const IMG = __IMGS__;
+const SITE = "https://kerachoice.ru/katalog/kosmetika/domashnij-uxod/";
+const P = [
+ {id:"nfr13",s:"daily",n:"Smoothing Shampoo",d:"Шампунь для мягкого очищения",k:"sh",u:"shampun-dlya-myagkogo-ochishheniya-no-frizz-smoothing-shampoo.html"},
+ {id:"nfr15",s:"daily",n:"Scalp Balance Shampoo",d:"Шампунь для тщательного очищения",k:"sh",u:"shampun-dlya-tshhatelnogo-ochishheniya-no-frizz-scalp-balance-shampoo.html"},
+ {id:"nfr14",s:"daily",n:"Keratin Care Conditioner",d:"Разглаживающий кондиционер с кератином",k:"co",u:"razglazhivayushhij-kondiczioner-s-keratinom-no-frizz-keratin-care-conditioner.html"},
+ {id:"nfr16",s:"daily",n:"Weightless Conditioner",d:"Невесомый кондиционер (Root-Light)",k:"co",u:"uvlazhnyayushhij-kondiczioner-dlya-myagkosti-volos-root-light-conditioner.html"},
+ {id:"nfr10",s:"daily",n:"Smooth Finish",d:"Парфюмированный спрей-блеск",k:"fi",u:"parfyumirovannyij-sprej-blesk-dlya-volos-no-frizz-smooth-finish,-120-ml.html"},
+ {id:"nfr17",s:"surf",n:"Salt Off Shampoo",d:"Увлажняющий шампунь",k:"sh",u:"uvlazhnyayushhij-shampun-no-frizz-salt-off-shampoo.html"},
+ {id:"nfr18",s:"surf",n:"Wind & Wave Control",d:"Дисциплинирующий кондиционер",k:"co",u:"disczipliniruyushhij-kondiczioner-dlya-volos-no-frizz-wind-and-wave-control-conditioner.html"},
+ {id:"nfr19",s:"surf",n:"After Sun Rescue Mask",d:"Восстанавливающая маска",k:"ma",u:"vosstanavlivayushhaya-maska-dlya-volos-no-frizz-after-sun-rescue-mask.html"},
+ {id:"nfr20",s:"surf",n:"Sun Shield Spray",d:"Несмываемый защитный спрей",k:"fi",u:"nesmyivaemyij-zashhitnyij-sprej-dlya-volos-no-frizz-sun-shield-spray.html"},
+ {id:"nfr21",s:"surf",n:"Sun Glow Body Butter",d:"Питательный крем-баттер для тела",k:"bo",u:"pitatelnyij-krem-batter-dlya-tela-no-frizz-sun-glow-body-butter-cream.html"},
+ {id:"nfr22",s:"surf",n:"Tropic Breeze Body Mist",d:"Увлажняющий мист для тела",k:"bo",u:"uvlazhnyayushhij-mist-dlya-tela-no-frizz-tropic-breeze-body-mist.html"},
+ {id:"nfr11",s:"deep",n:"Protein Care Mask",d:"Укрепляющая маска, 500 мл",k:"ma",u:"ukreplyayushhaya-maska-no-frizz-protein-care-mask.html"},
+ {id:"nfr12",s:"deep",n:"Lipid Care Mask",d:"Увлажняющая маска, 500 мл",k:"ma",u:"uvlazhnyayushhaya-maska-no-frizz-lipid-care-mask.html"}
+];
+const SER = {daily:["Daily Care","розовые и сиреневые тубы на каждый день"],surf:["Surf Life","солнце, море, ветер и отопительный сезон"],deep:["Deep Repair","глубокая реконструкция и СПА-восстановление дома"]};
+const ST = {r:"Беру регулярно",t:"Пробовал(а)",k:"Знаю, не брал(а)",n:"Не знаю"};
+const ROLE = {opt:"Оптовый партнёр",salon:"Салон",master:"Частный мастер",client:"Покупаю для себя"};
+const O = {
+ since:["С самого запуска летом","Последние 1–3 месяца","Только пробовал(а)","Ещё не пробовал(а)"],
+ favWhy:["Видимый результат","Аромат","Текстура","Экономный расход","Цена за объём","Красивая упаковка","Клиенты хвалят"],
+ disWhy:["Не увидел(а) результата","Не подошёл аромат","Не подошла текстура","Дорого","Не понял(а), для чего оно","Не было в наличии","Клиенты не спрашивают","Быстро заканчивается"],
+ bar:["Непонятна разница между средствами","Дорого","Уже есть привычный аналог","Не было возможности попробовать","Непонятно, как рекомендовать клиенту","Неудобно заказывать","Surf кажется летней серией","Мало информации о составе и эффекте","Ничего не мешает"],
+ price:["Дёшево","В самый раз","Дороговато","Дорого"],
+ surf:["Да, знал(а)","Нет, думал(а), что она летняя","Не пробовал(а) Surf Life"],
+ help:["Тестеры","Саше-пробники","Обучение по линейке","Витринные материалы","Контент для соцсетей","Готовые наборы","Бонусы за объём","Скидка на первую закупку"],
+ mrec:["Рекомендую всегда","Иногда","Пока не рекомендую"],
+ mbar:["Нет времени объяснять","Клиенты считают дорогим","Нет пробников, чтобы показать","Сама не до конца знаю линейку","Не на чем заработать","Клиенты покупают на маркетплейсах"],
+ where:["Сайт kerachoice.ru","Маркетплейсы","У своего мастера","В салоне","В магазине косметики"],
+ miss:["Несмываемый крем","Масло для волос","Термозащита","Мини-форматы в поездку","Большой объём 1 л","Подарочные наборы","Сухой шампунь","Средства для объёма","Уход для кожи головы"]
+};
+const A = {role:"",since:"",st:{},rt:{},fav:"",favWhy:[],dis:"",disWhy:[],bar:[],barTxt:"",price:"",surf:"",help:[],said:"",mrec:"",mbar:[],where:[],miss:[],missTxt:"",pack:0,packTxt:"",nps:null,change:""};
+const t0 = Date.now();
+const $ = s=>document.querySelector(s);
+const tried = ()=>P.filter(p=>A.st[p.id]==="r"||A.st[p.id]==="t");
+const pro = ()=>A.role==="opt"||A.role==="salon";
+
+/* ---- старт ---- */
+const seg = (location.hash||"").slice(1);
+const slides=[...document.querySelectorAll(".slides img")],dots=[...document.querySelectorAll(".dots i")];
+let si=0;
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(()=>{slides[si].classList.remove("on");dots[si].classList.remove("on");si=(si+1)%3;slides[si].classList.add("on");dots[si].classList.add("on")},5200);
+function pickRole(r){A.role=r;document.querySelectorAll("#who button").forEach(b=>b.classList.toggle("on",b.dataset.role===r));$("#start").disabled=false}
+if(ROLE[seg]) pickRole(seg);
+$("#who").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickRole(b.dataset.role)});
+$("#start").addEventListener("click",()=>{$("#hero").hidden=true;$("#app").hidden=false;go(0)});
+
+/* ---- компоненты ---- */
+const chips=(k,opts,multi,big)=>`<div class="chips${big?" big":""}">${opts.map(o=>{const on=multi?A[k].includes(o):A[k]===o;return `<button class="chip${on?" on":""}" data-k="${k}" data-v="${o}" data-m="${multi?1:""}">${o}</button>`}).join("")}</div>`;
+const area=(k,ph)=>`<textarea data-t="${k}" maxlength="400" placeholder="${ph}"></textarea><div class="cnt" data-c="${k}"></div>`;
+const q=(t,p,body)=>`<div class="q"><h3>${t}</h3>${p?`<p>${p}</p>`:""}${body}</div>`;
+const stars=(k,id,v)=>`<div class="stars" role="radiogroup">${[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" class="${n<=v?"on":""}" data-star="${k}" data-id="${id||""}" data-n="${n}">★</button>`).join("")}</div>`;
+const pick=(k,list,none)=>`<div class="pick">${list.map(p=>`<button class="${A[k]===p.id?"on":""}" data-pick="${k}" data-v="${p.id}"><img src="${IMG[p.id]}" alt="">${p.n}</button>`).join("")}${none?`<button class="none ${A[k]==="-"?"on":""}" data-pick="${k}" data-v="-">${none}</button>`:""}</div>`;
+
+/* ---- шаги ---- */
+const S = [
+ {t:"Знакомство",min:7,r:()=>`<div class="kick">Шаг 1 · знакомство</div><h2>Давно ли вы с нами?</h2><p class="sub" style="font-size:18px">А точнее: как давно вы знакомы с линейкой домашнего ухода No Frizz?</p>${chips("since",O.since,false,true)}`,ok:()=>!!A.since},
+ {t:"Продукты",min:6,r:()=>`<div class="kick">Шаг 2 · линейка</div><h2>Что вы уже знаете и пробовали?</h2><p class="sub">Отметьте каждое средство одним касанием. Это самый важный вопрос анкеты: так мы видим, где продукту не хватает известности, а где он не убеждает.</p>${["daily","surf","deep"].map(s=>`<div class="series ${s}"><div class="shead"><b>${SER[s][0]}</b><span>${SER[s][1]}</span></div><div class="plist">${P.filter(p=>p.s===s).map(p=>`<div class="prod${A.st[p.id]?" done":""}" data-p="${p.id}"><img src="${IMG[p.id]}" alt="${p.n}" loading="lazy"><div><div class="pn">${p.n}</div><div class="pd">${p.d}</div><div class="seg">${Object.keys(ST).map(v=>`<button class="${A.st[p.id]===v?"on":""}" data-st="${p.id}" data-v="${v}">${ST[v]}</button>`).join("")}</div></div></div>`).join("")}</div></div>`).join("")}<div class="mini"><span id="stc"></span><button class="link" id="rest">Остальные отметить «Не знаю»</button></div>`,ok:()=>P.every(p=>A.st[p.id]),fr:()=>P.filter(p=>A.st[p.id]).length/P.length,after:()=>{const c=P.filter(p=>A.st[p.id]).length;const el=$("#stc");if(el)el.textContent=`Отмечено ${c} из ${P.length}`}},
+ {t:"Оценки",min:5,skip:()=>!tried().length,r:()=>`<div class="kick">Шаг 3 · оценки</div><h2>Как вам то, что вы пробовали?</h2><p class="sub">Пять звёзд: «влюбилась», одна: «не моё».</p>${tried().map(p=>`<div class="rate"><img src="${IMG[p.id]}" alt=""><div><b>${p.n}</b><div class="pd" style="margin:0">${p.d}</div></div>${stars("rt",p.id,A.rt[p.id]||0)}</div>`).join("")}`,ok:()=>tried().every(p=>A.rt[p.id])},
+ {t:"Любимое",min:4.5,skip:()=>!tried().length,r:()=>`<div class="kick">Шаг 4 · любимое и нелюбимое</div><h2>Ваш фаворит и ваше разочарование</h2>${q("Какое средство нравится больше всего?","",pick("fav",tried()))}${A.fav?q("Чем оно нравится?","Можно выбрать несколько",chips("favWhy",O.favWhy,true)):""}${q("Какое средство вы не купили повторно или не стали бы покупать?","",pick("dis",tried(),"Такого нет"))}${A.dis&&A.dis!=="-"?q("Почему?","Можно выбрать несколько",chips("disWhy",O.disWhy,true)):""}`,ok:()=>!!A.fav&&!!A.dis},
+ {t:"Барьеры",min:3.5,r:()=>`<div class="kick">Шаг 5 · честно о барьерах</div><h2>Что мешает брать больше?</h2><p class="sub">Здесь нам особенно нужна ваша откровенность: именно эти ответы помогут сделать линейку лучше.</p>${q("Что мешает брать больше средств из линейки?","Можно выбрать несколько",chips("bar",O.bar,true))}${q("Другое","Если хочется добавить своими словами",area("barTxt","Например: хочется больше объём шампуня…"))}${q("Цена относительно качества","",chips("price",O.price))}${q("Знали ли вы, что Surf Life подходит не только для лета, но и для отопительного сезона?","",chips("surf",O.surf))}`,ok:()=>A.bar.length&&A.price&&A.surf},
+ {t:"Для вас",min:2.5,r:()=>roleStep(),ok:()=>pro()?A.help.length>0:A.role==="master"?!!A.mrec:A.where.length>0},
+ {t:"Чего не хватает",min:1.8,r:()=>`<div class="kick">Шаг 7 · пожелания</div><h2>Чего не хватает в линейке?</h2>${q("Какие средства или форматы вы бы хотели видеть?","Можно выбрать несколько",chips("miss",O.miss,true))}${q("Свой вариант","",area("missTxt","Чего ещё не хватает?"))}${q("Как вам упаковка и дизайн?","",stars("pack","",A.pack))}${q("Что бы вы изменили в упаковке?","Необязательно",area("packTxt","Дозатор, объём, шрифт на этикетке…"))}`,ok:()=>A.miss.length&&A.pack},
+ {t:"Последний шаг",min:.8,r:()=>`<div class="kick">Шаг 8 · последний</div><h2>И два финальных вопроса</h2>${q("Насколько вероятно, что вы порекомендуете No Frizz Home Care коллеге или подруге?","",`<div class="nps">${[0,1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="${A.nps===n?"on":""}" data-nps="${n}">${n}</button>`).join("")}</div><div class="ends"><span>точно нет</span><span>обязательно</span></div>`)}${q("Если бы вы могли изменить в линейке одну вещь, что бы это было?","Самый ценный для нас вопрос",area("change","Пишите как есть, мы читаем каждый ответ"))}`,ok:()=>A.nps!==null},
+ {t:"Готово",min:0,r:()=>finalStep(),fin:true}
+];
+function roleStep(){
+ if(pro()) return `<div class="kick">Шаг 6 · для партнёров</div><h2>Что поможет продавать больше?</h2>${q("Что помогло бы вам продавать линейку активнее?","Можно выбрать несколько",chips("help",O.help,true))}${q("Что чаще всего спрашивают или говорят ваши клиенты о линейке?","Любые фразы, даже неприятные",area("said","Например: «а чем он лучше моего шампуня?»"))}`;
+ if(A.role==="master") return `<div class="kick">Шаг 6 · для мастеров</div><h2>Домашний уход после процедуры</h2>${q("Рекомендуете ли вы домашний уход No Frizz клиентам после процедур?","",chips("mrec",O.mrec))}${q("Что этому мешает?","Можно выбрать несколько",chips("mbar",O.mbar,true))}${q("Что спрашивают клиенты?","Необязательно",area("said","Например: «а дома этим можно поддерживать?»"))}`;
+ return `<div class="kick">Шаг 6 · о покупках</div><h2>Где вам удобнее покупать?</h2>${q("Где вы обычно покупаете уход для волос?","Можно выбрать несколько",chips("where",O.where,true))}`;
+}
+function ritual(){
+ const fav=P.find(p=>p.id===A.fav);
+ const order={sh:1,ma:2,co:3,fi:4,bo:5};
+ const ser=fav?fav.s:(tried()[0]||{s:"daily"}).s;
+ let c=P.filter(p=>!(A.st[p.id]==="r"||A.st[p.id]==="t")&&p.k!=="bo");
+ c.sort((a,b)=>(a.s===ser?0:1)-(b.s===ser?0:1)||order[a.k]-order[b.k]);
+ c=c.slice(0,3);
+ if(c.length<3){const keep=P.filter(p=>p.s===ser&&!c.includes(p));c=c.concat(keep).slice(0,3)}
+ return c.sort((a,b)=>order[a.k]-order[b.k]);
+}
+const STEPN={sh:"Очищение",ma:"Маска",co:"Кондиционер",fi:"Финиш и защита",bo:"Тело"};
+function giftHtml(){
+ if(pro()) return `<h3>Маска Deep Repair 500 мл в подарок</h3><p>Protein Care или Lipid Care на ваш выбор, к следующему заказу. Назовите менеджеру кодовое слово, оно не связано с вашими ответами.</p><div class="code locked" id="code"><span>ОПРОС-МАСКА</span><button data-copy="ОПРОС-МАСКА">Копировать</button></div>`;
+ return `<h3>Скидка 15% на месяц</h3><p>Промокод действует 30 дней на продукцию Kerachoice. Анонимно: мы не знаем, кто его получил.</p><div class="code locked" id="code"><span>THANKYOU15</span><button data-copy="THANKYOU15">Копировать</button></div>`;
+}
+function finalStep(){
+ const r=ritual();
+ return `<div class="thanks"><h2>Спасибо, что уделили нам время!</h2><p>Мы это очень ценим. В знак благодарности мы подобрали для вас индивидуальный ритуал домашнего ухода, который по вашим ответам подойдёт вам лучше всего, а также персональный подарок.</p></div><h3 class="fh">Ваш ритуал ухода</h3><div class="ritual">${r.map(p=>`<a href="${SITE+p.u}" target="_blank" rel="noopener"><img src="${IMG[p.id]}" alt=""><div><div class="n">${STEPN[p.k]}</div><b>${p.n}</b><small>${p.d}</small></div></a>`).join("")}</div><h3 class="fh">Ваш подарок</h3><div class="gift">${giftHtml()}</div><div class="send" style="justify-content:center"><a class="btn go" id="send" href="#" target="_blank" rel="noopener" style="margin-left:0">Отправить ответы и открыть подарок</a></div><div class="ok" id="ok">Ответы ушли в новой вкладке. Если вкладка не открылась, нажмите кнопку ещё раз: повторная отправка не создаст дубль.</div><p class="note">Ответы откроются в новой вкладке и сохранятся. Без имени, телефона и почты.</p>`;
+}
+
+/* ---- навигация ---- */
+let cur=0;
+const vis=()=>S.map((s,i)=>i).filter(i=>!(S[i].skip&&S[i].skip()));
+function go(i){
+ cur=i;const s=S[i];
+ $("#stage").innerHTML=`<div class="step">${s.r()}</div>`;
+ document.querySelectorAll("[data-t]").forEach(t=>{t.value=A[t.dataset.t]||"";cnt(t)});
+ upd();window.scrollTo({top:0});
+}
+function upd(){
+ const s=S[cur],v=vis(),pos=v.indexOf(cur);
+ const fr=s.fr?s.fr():(s.ok&&s.ok()?.7:0);const pct=s.fin?100:Math.min(99,Math.round((pos+fr*.95)/(v.length-1)*100));
+ $("#pbar").style.width=pct+"%";$("#ppct").textContent=pct+"%";$("#vpct").textContent=pct+"%";$("#lq").style.transform=`translateY(${256-196*Math.max(pct,4)/100}px)`;const va=$(".vial");va.classList.remove("pop");void va.offsetWidth;va.classList.add("pop");
+ $("#ptxt").textContent=s.fin?"готово":`≈ ${Math.max(1,Math.round(s.min))} мин`;
+ const ok=s.ok?!!s.ok():true;
+ $("#next").disabled=!ok;$("#next").hidden=!!s.fin;
+ $("#hint").textContent=s.fin?"":ok?"":"Ответьте, чтобы продолжить";
+ if(s.after)s.after();
+}
+$("#next").addEventListener("click",()=>{const v=vis();const n=v[v.indexOf(cur)+1];if(n!=null)go(n)});
+$("#back").addEventListener("click",()=>{const v=vis();const p=v[v.indexOf(cur)-1];if(p!=null)go(p);else{$("#app").hidden=true;$("#hero").hidden=false;window.scrollTo({top:0})}});
+function cnt(t){const c=document.querySelector(`[data-c="${t.dataset.t}"]`);if(c)c.textContent=t.value.length?`${t.value.length} / 400`:""}
+
+$("#stage").addEventListener("input",e=>{const t=e.target;if(t.dataset.t){A[t.dataset.t]=t.value;cnt(t)}});
+$("#stage").addEventListener("click",e=>{
+ const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
+ if(d.k){if(d.m){const a=A[d.k];const i=a.indexOf(d.v);if(i>-1)a.splice(i,1);else{if(d.v==="Ничего не мешает")a.length=0;else{const j=a.indexOf("Ничего не мешает");if(j>-1)a.splice(j,1)}a.push(d.v)}b.parentNode.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",a.includes(c.dataset.v)))}else{A[d.k]=d.v;b.parentNode.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b))}upd();return}
+ if(d.st){A.st[d.st]=d.v;b.parentNode.querySelectorAll("button").forEach(c=>c.classList.toggle("on",c===b));b.closest(".prod").classList.add("done");
+   if(!(d.v==="r"||d.v==="t")){delete A.rt[d.st];if(A.fav===d.st)A.fav="";if(A.dis===d.st)A.dis=""}upd();return}
+ if(b.id==="rest"){P.forEach(p=>{if(!A.st[p.id])A.st[p.id]="n"});go(cur);return}
+ if(d.star){const n=+d.n;if(d.star==="rt")A.rt[d.id]=n;else A.pack=n;b.parentNode.querySelectorAll("button").forEach(c=>c.classList.toggle("on",+c.dataset.n<=n));upd();return}
+ if(d.pick){A[d.pick]=d.v;go(cur);return}
+ if(d.nps){A.nps=+d.nps;b.parentNode.querySelectorAll("button").forEach(c=>c.classList.toggle("on",c===b));upd();return}
+ if(d.copy){navigator.clipboard&&navigator.clipboard.writeText(d.copy).then(()=>{b.textContent="Скопировано"}).catch(()=>{b.textContent="Выделите код"});return}
+ if(b.id==="send"){
+   if(!ENDPOINT||ENDPOINT.startsWith("__")){e.preventDefault();$("#ok").textContent="Это предпросмотр: отправка ответов ещё не подключена.";$("#ok").classList.add("on");return}
+   const d=pack();
+   if(MODE==="site"){e.preventDefault();if(b.dataset.busy)return;b.dataset.busy=1;b.textContent="Отправляем…";
+     fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:d})
+     .then(()=>{$("#code").classList.remove("locked");$("#ok").textContent="Спасибо! Ответы сохранены. Ваш подарок открыт.";$("#ok").classList.add("on");b.remove()})
+     .catch(()=>{location.href=ENDPOINT+"?d="+d});return}
+   b.href=ENDPOINT+"?d="+d;$("#code").classList.remove("locked");$("#ok").classList.add("on");b.textContent="Отправить ещё раз";
+ }
+});
+
+/* ---- упаковка ответов ---- */
+const RID=Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+function name(id){const p=P.find(x=>x.id===id);return p?p.n:(id==="-"?"Такого нет":"")}
+function pack(){
+ const o={id:RID,v:1,seg:seg||"",role:ROLE[A.role]||"",since:A.since,
+  st:Object.fromEntries(P.map(p=>[p.n,ST[A.st[p.id]]||""])),
+  rt:Object.fromEntries(P.filter(p=>A.rt[p.id]).map(p=>[p.n,A.rt[p.id]])),
+  fav:name(A.fav),favWhy:A.favWhy.join("; "),dis:name(A.dis),disWhy:A.disWhy.join("; "),
+  bar:A.bar.join("; "),barTxt:A.barTxt,price:A.price,surf:A.surf,
+  help:A.help.join("; "),said:A.said,mrec:A.mrec,mbar:A.mbar.join("; "),where:A.where.join("; "),
+  miss:A.miss.join("; "),missTxt:A.missTxt,pack:A.pack||"",packTxt:A.packTxt,nps:A.nps,change:A.change,
+  sec:Math.round((Date.now()-t0)/1000),dev:matchMedia("(max-width:600px)").matches?"телефон":"компьютер"};
+ const bytes=new TextEncoder().encode(JSON.stringify(o));let s="";bytes.forEach(x=>s+=String.fromCharCode(x));
+ return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+}
+</script>
+</body>
+</html>
