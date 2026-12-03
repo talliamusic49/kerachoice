@@ -291,7 +291,7 @@ const O = {
  again:["Да","Скорее да","Нет"],
  miss:["Несмываемый крем","Масло для волос","Термозащита","Мини-форматы в поездку","Большой объём 1 л","Подарочные наборы","Сухой шампунь","Средства для объёма","Уход для кожи головы"]
 };
-const A = {again:"",role:"",since:"",st:{},rt:{},fav:"",favWhy:[],dis:"",disWhy:[],bar:[],barTxt:"",price:"",surf:"",help:[],said:"",mrec:"",mbar:[],where:[],miss:[],missTxt:"",pack:0,packTxt:"",nps:null,change:""};
+const A = {again:"",role:"",since:"",st:{},rt:{},fav:[],favWhy:[],dis:[],disWhy:[],bar:[],barTxt:"",price:"",surf:"",help:[],said:"",mrec:"",mbar:[],where:[],miss:[],missTxt:"",pack:0,packTxt:"",nps:null,change:""};
 const t0 = Date.now();
 const $ = s=>document.querySelector(s);
 const tried = ()=>P.filter(p=>A.st[p.id]==="r"||A.st[p.id]==="t");
@@ -312,14 +312,14 @@ const chips=(k,opts,multi,big)=>`<div class="chips${big?" big":""}">${opts.map(o
 const area=(k,ph)=>`<textarea data-t="${k}" maxlength="400" placeholder="${ph}"></textarea><div class="cnt" data-c="${k}"></div>`;
 const q=(t,p,body)=>`<div class="q"><h3>${t}</h3>${p?`<p>${p}</p>`:""}${body}</div>`;
 const stars=(k,id,v)=>`<div class="stars" role="radiogroup">${[1,2,3,4,5].map(n=>`<button aria-label="${n} из 5" class="${n<=v?"on":""}" data-star="${k}" data-id="${id||""}" data-n="${n}">★</button>`).join("")}</div>`;
-const pick=(k,list,none)=>`<div class="pick">${list.map(p=>`<button class="${A[k]===p.id?"on":""}" data-pick="${k}" data-v="${p.id}"><img src="${IMG[p.id]}" alt="">${p.n}</button>`).join("")}${none?`<button class="none ${A[k]==="-"?"on":""}" data-pick="${k}" data-v="-">${none}</button>`:""}</div>`;
+const pick=(k,list,none)=>`<div class="pick">${list.map(p=>`<button class="${A[k].includes(p.id)?"on":""}" data-pick="${k}" data-v="${p.id}"><img src="${IMG[p.id]}" alt="">${p.n}</button>`).join("")}${none?`<button class="none ${A[k].includes("-")?"on":""}" data-pick="${k}" data-v="-">${none}</button>`:""}</div>`;
 
 /* ---- шаги ---- */
 const S = [
  {t:"Знакомство",min:7,r:()=>`<div class="kick">Шаг 1 · знакомство</div><h2>Давно ли вы с нами?</h2><p class="sub" style="font-size:18px">А точнее: как давно вы знакомы с линейкой домашнего ухода No Frizz?</p>${chips("since",O.since,false,true)}`,ok:()=>!!A.since},
- {t:"Продукты",min:6,r:()=>`<div class="kick">Шаг 2 · линейка</div><h2>Что вы уже знаете и пробовали?</h2><p class="sub">Отметьте каждое средство одним касанием. Это самый важный вопрос анкеты: так мы видим, где продукту не хватает известности, а где он не убеждает.</p>${["daily","surf","deep"].map(s=>`<div class="series ${s}"><div class="shead"><b>${SER[s][0]}</b><span>${SER[s][1]}</span></div><div class="plist">${P.filter(p=>p.s===s).map(p=>`<div class="prod${A.st[p.id]?" done":""}" data-p="${p.id}"><img src="${IMG[p.id]}" alt="${p.n}" loading="lazy"><div><div class="pn">${p.n}</div><div class="pd">${p.d}</div><div class="seg">${Object.keys(ST).map(v=>`<button class="${A.st[p.id]===v?"on":""}" data-st="${p.id}" data-v="${v}">${ST[v]}</button>`).join("")}</div></div></div>`).join("")}</div></div>`).join("")}<div class="mini"><span id="stc"></span><button class="link" id="rest">Остальные отметить «Не знаю»</button></div>`,ok:()=>P.every(p=>A.st[p.id]),fr:()=>P.filter(p=>A.st[p.id]).length/P.length,after:()=>{const c=P.filter(p=>A.st[p.id]).length;const el=$("#stc");if(el)el.textContent=`Отмечено ${c} из ${P.length}`}},
+ {t:"Продукты",min:6,r:()=>`<div class="kick">Шаг 2 · линейка</div><h2>Что вы уже знаете и пробовали?</h2><p class="sub">Отметьте каждое средство одним касанием: так мы поймём, какие средства вам уже знакомы, а с какими вы ещё не встречались.</p>${["daily","surf","deep"].map(s=>`<div class="series ${s}"><div class="shead"><b>${SER[s][0]}</b><span>${SER[s][1]}</span></div><div class="plist">${P.filter(p=>p.s===s).map(p=>`<div class="prod${A.st[p.id]?" done":""}" data-p="${p.id}"><img src="${IMG[p.id]}" alt="${p.n}" loading="lazy"><div><div class="pn">${p.n}</div><div class="pd">${p.d}</div><div class="seg">${Object.keys(ST).map(v=>`<button class="${A.st[p.id]===v?"on":""}" data-st="${p.id}" data-v="${v}">${ST[v]}</button>`).join("")}</div></div></div>`).join("")}</div></div>`).join("")}<div class="mini"><span id="stc"></span><button class="link" id="rest">Остальные отметить «Не знаю»</button></div>`,ok:()=>P.every(p=>A.st[p.id]),fr:()=>P.filter(p=>A.st[p.id]).length/P.length,after:()=>{const c=P.filter(p=>A.st[p.id]).length;const el=$("#stc");if(el)el.textContent=`Отмечено ${c} из ${P.length}`}},
  {t:"Оценки",min:5,skip:()=>!tried().length,r:()=>`<div class="kick">Шаг 3 · оценки</div><h2>Как вам то, что вы пробовали?</h2><p class="sub">Пять звёзд: «влюбилась», одна: «не моё».</p>${tried().map(p=>`<div class="rate"><img src="${IMG[p.id]}" alt=""><div><b>${p.n}</b><div class="pd" style="margin:0">${p.d}</div></div>${stars("rt",p.id,A.rt[p.id]||0)}</div>`).join("")}`,ok:()=>tried().every(p=>A.rt[p.id])},
- {t:"Любимое",min:4.5,skip:()=>!tried().length,r:()=>favStep(),ok:()=>{if(tried().length===1){const p=tried()[0];A.fav=p.id;A.dis=A.again==="Нет"?p.id:(A.again?"-":"");return !!A.again}return !!A.fav&&!!A.dis}},
+ {t:"Любимое",min:4.5,skip:()=>!tried().length,r:()=>favStep(),ok:()=>{if(tried().length===1){const p=tried()[0];A.fav=[p.id];A.dis=A.again==="Нет"?[p.id]:(A.again?["-"]:[]);return !!A.again}return A.fav.length>0&&A.dis.length>0}},
  {t:"Барьеры",min:3.5,r:()=>`<div class="kick">Шаг 5 · честно о барьерах</div><h2>Что мешает брать больше?</h2><p class="sub">Здесь нам особенно нужна ваша откровенность: именно эти ответы помогут сделать линейку лучше.</p>${q("Что мешает брать больше средств из линейки?","Можно выбрать несколько",chips("bar",O.bar,true))}${q("Другое","Если хочется добавить своими словами",area("barTxt","Например: хочется больше объём шампуня…"))}${q("Цена относительно качества","",chips("price",O.price))}${q("Знали ли вы, что Surf Life подходит не только для лета, но и для отопительного сезона?","",chips("surf",O.surf))}`,ok:()=>A.bar.length&&A.price&&A.surf},
  {t:"Для вас",min:2.5,r:()=>roleStep(),ok:()=>pro()?A.help.length>0:A.role==="master"?!!A.mrec:A.where.length>0},
  {t:"Чего не хватает",min:1.8,r:()=>`<div class="kick">Шаг 7 · пожелания</div><h2>Чего не хватает в линейке?</h2>${q("Какие средства или форматы вы бы хотели видеть?","Можно выбрать несколько",chips("miss",O.miss,true))}${q("Свой вариант","",area("missTxt","Чего ещё не хватает?"))}${q("Как вам упаковка и дизайн?","",stars("pack","",A.pack))}${q("Что бы вы изменили в упаковке?","Необязательно",area("packTxt","Дозатор, объём, шрифт на этикетке…"))}`,ok:()=>A.miss.length&&A.pack},
@@ -330,7 +330,7 @@ function favStep(){
  const t=tried();
  if(t.length===1){const p=t[0];
   return `<div class="kick">Шаг 4 · ваше мнение</div><h2>Как вам ${p.n}?</h2><div class="rate" style="margin-top:6px"><img src="${IMG[p.id]}" alt=""><div><b>${p.n}</b><div class="pd" style="margin:0">${p.d}</div></div></div>${q("Чем оно нравится?","Можно выбрать несколько",chips("favWhy",O.favWhy,true))}${q("Купили бы вы его снова?","",chips("again",O.again))}${A.again==="Нет"?q("Почему нет?","Можно выбрать несколько",chips("disWhy",O.disWhy,true)):""}`}
- return `<div class="kick">Шаг 4 · любимое и нелюбимое</div><h2>Ваш фаворит и ваше разочарование</h2>${q("Какое средство нравится больше всего?","",pick("fav",t))}${A.fav?q("Чем оно нравится?","Можно выбрать несколько",chips("favWhy",O.favWhy,true)):""}${q("Какое средство вы не купили повторно или не стали бы покупать?","",pick("dis",t,"Такого нет"))}${A.dis&&A.dis!=="-"?q("Почему?","Можно выбрать несколько",chips("disWhy",O.disWhy,true)):""}`;
+ return `<div class="kick">Шаг 4 · любимое и нелюбимое</div><h2>Ваш фаворит и ваше разочарование</h2>${q("Какие средства нравятся больше всего?","Можно выбрать до трёх, например шампунь, кондиционер и маску",pick("fav",t))}${A.fav.length?q(A.fav.length>1?"Чем они нравятся?":"Чем оно нравится?","Можно выбрать несколько",chips("favWhy",O.favWhy,true)):""}${q("Какие средства вы не купили повторно или не стали бы покупать?","Можно выбрать несколько",pick("dis",t,"Такого нет"))}${A.dis.length&&!A.dis.includes("-")?q("Почему?","Можно выбрать несколько",chips("disWhy",O.disWhy,true)):""}`;
 }
 function roleStep(){
  if(pro()) return `<div class="kick">Шаг 6 · для партнёров</div><h2>Что поможет продавать больше?</h2>${q("Что помогло бы вам продавать линейку активнее?","Можно выбрать несколько",chips("help",O.help,true))}${q("Что чаще всего спрашивают или говорят ваши клиенты о линейке?","Любые фразы, даже неприятные",area("said","Например: «а чем он лучше моего шампуня?»"))}`;
@@ -384,10 +384,10 @@ $("#stage").addEventListener("click",e=>{
  const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
  if(d.k){if(d.m){const a=A[d.k];const i=a.indexOf(d.v);if(i>-1)a.splice(i,1);else{if(d.v==="Ничего не мешает")a.length=0;else{const j=a.indexOf("Ничего не мешает");if(j>-1)a.splice(j,1)}a.push(d.v)}b.parentNode.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",a.includes(c.dataset.v)))}else{A[d.k]=d.v;b.parentNode.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b));if(d.k==="again"){go(cur);return}}upd();return}
  if(d.st){A.st[d.st]=d.v;b.parentNode.querySelectorAll("button").forEach(c=>c.classList.toggle("on",c===b));b.closest(".prod").classList.add("done");
-   if(!(d.v==="r"||d.v==="t")){delete A.rt[d.st];if(A.fav===d.st)A.fav="";if(A.dis===d.st)A.dis=""}upd();return}
+   if(!(d.v==="r"||d.v==="t")){delete A.rt[d.st];A.fav=A.fav.filter(x=>x!==d.st);A.dis=A.dis.filter(x=>x!==d.st)}upd();return}
  if(b.id==="rest"){P.forEach(p=>{if(!A.st[p.id])A.st[p.id]="n"});go(cur);return}
  if(d.star){const n=+d.n;if(d.star==="rt")A.rt[d.id]=n;else A.pack=n;b.parentNode.querySelectorAll("button").forEach(c=>c.classList.toggle("on",+c.dataset.n<=n));upd();return}
- if(d.pick){A[d.pick]=d.v;go(cur);return}
+ if(d.pick){const k=d.pick,a=A[k];if(d.v==="-"){A[k]=a.includes("-")?[]:["-"]}else{const i=a.indexOf(d.v);const r=a.filter(x=>x!=="-");if(i>-1)r.splice(r.indexOf(d.v),1);else if(!(k==="fav"&&r.length>=3))r.push(d.v);A[k]=r}go(cur);return}
  if(d.nps){A.nps=+d.nps;b.parentNode.querySelectorAll("button").forEach(c=>c.classList.toggle("on",c===b));upd();return}
  if(d.copy){navigator.clipboard&&navigator.clipboard.writeText(d.copy).then(()=>{b.textContent="Скопировано"}).catch(()=>{b.textContent="Выделите код"});return}
  if(b.id==="send"){
@@ -408,7 +408,7 @@ function pack(){
  const o={id:RID,v:1,seg:seg||"",role:ROLE[A.role]||"",since:A.since,
   st:Object.fromEntries(P.map(p=>[p.n,ST[A.st[p.id]]||""])),
   rt:Object.fromEntries(P.filter(p=>A.rt[p.id]).map(p=>[p.n,A.rt[p.id]])),
-  fav:name(A.fav),favWhy:A.favWhy.join("; "),dis:name(A.dis),disWhy:A.disWhy.join("; "),
+  fav:A.fav.map(name).join("; "),favWhy:A.favWhy.join("; "),dis:A.dis.map(name).join("; "),disWhy:A.disWhy.join("; "),
   bar:A.bar.join("; "),barTxt:A.barTxt,price:A.price,surf:A.surf,
   help:A.help.join("; "),said:A.said,mrec:A.mrec,mbar:A.mbar.join("; "),where:A.where.join("; "),
   miss:A.miss.join("; "),missTxt:A.missTxt,pack:A.pack||"",packTxt:A.packTxt,nps:A.nps,change:A.change,
