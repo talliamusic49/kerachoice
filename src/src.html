@@ -330,7 +330,7 @@ function favStep(){
  const t=tried();
  if(t.length===1){const p=t[0];
   return `<div class="kick">Шаг 4 · ваше мнение</div><h2>Как вам ${p.n}?</h2><div class="rate" style="margin-top:6px"><img src="${IMG[p.id]}" alt=""><div><b>${p.n}</b><div class="pd" style="margin:0">${p.d}</div></div></div>${q("Чем оно нравится?","Можно выбрать несколько",chips("favWhy",O.favWhy,true))}${q("Купили бы вы его снова?","",chips("again",O.again))}${A.again==="Нет"?q("Почему нет?","Можно выбрать несколько",chips("disWhy",O.disWhy,true)):""}`}
- return `<div class="kick">Шаг 4 · любимое и нелюбимое</div><h2>Ваш фаворит и ваше разочарование</h2>${q("Какие средства нравятся больше всего?","Можно выбрать до трёх, например шампунь, кондиционер и маску",pick("fav",t))}${A.fav.length?q(A.fav.length>1?"Чем они нравятся?":"Чем оно нравится?","Можно выбрать несколько",chips("favWhy",O.favWhy,true)):""}${q("Какие средства вы не купили повторно или не стали бы покупать?","Можно выбрать несколько",pick("dis",t,"Такого нет"))}${A.dis.length&&!A.dis.includes("-")?q("Почему?","Можно выбрать несколько",chips("disWhy",O.disWhy,true)):""}`;
+ return `<div class="kick">Шаг 4 · любимое и нелюбимое</div><h2>Ваш фаворит и ваше разочарование</h2>${q("Какие средства нравятся больше всего?","Можно выбрать несколько, например шампунь, кондиционер, маску и средство для тела",pick("fav",t))}${A.fav.length?q(A.fav.length>1?"Чем они нравятся?":"Чем оно нравится?","Можно выбрать несколько",chips("favWhy",O.favWhy,true)):""}${q("Какие средства вы не купили повторно или не стали бы покупать?","Можно выбрать несколько",pick("dis",t,"Такого нет"))}${A.dis.length&&!A.dis.includes("-")?q("Почему?","Можно выбрать несколько",chips("disWhy",O.disWhy,true)):""}`;
 }
 function roleStep(){
  if(pro()) return `<div class="kick">Шаг 6 · для партнёров</div><h2>Что поможет продавать больше?</h2>${q("Что помогло бы вам продавать линейку активнее?","Можно выбрать несколько",chips("help",O.help,true))}${q("Что чаще всего спрашивают или говорят ваши клиенты о линейке?","Любые фразы, даже неприятные",area("said","Например: «а чем он лучше моего шампуня?»"))}`;
@@ -387,7 +387,7 @@ $("#stage").addEventListener("click",e=>{
    if(!(d.v==="r"||d.v==="t")){delete A.rt[d.st];A.fav=A.fav.filter(x=>x!==d.st);A.dis=A.dis.filter(x=>x!==d.st)}upd();return}
  if(b.id==="rest"){P.forEach(p=>{if(!A.st[p.id])A.st[p.id]="n"});go(cur);return}
  if(d.star){const n=+d.n;if(d.star==="rt")A.rt[d.id]=n;else A.pack=n;b.parentNode.querySelectorAll("button").forEach(c=>c.classList.toggle("on",+c.dataset.n<=n));upd();return}
- if(d.pick){const k=d.pick,a=A[k];if(d.v==="-"){A[k]=a.includes("-")?[]:["-"]}else{const i=a.indexOf(d.v);const r=a.filter(x=>x!=="-");if(i>-1)r.splice(r.indexOf(d.v),1);else if(!(k==="fav"&&r.length>=3))r.push(d.v);A[k]=r}go(cur);return}
+ if(d.pick){const k=d.pick,a=A[k];if(d.v==="-"){A[k]=a.includes("-")?[]:["-"]}else{const i=a.indexOf(d.v);const r=a.filter(x=>x!=="-");if(i>-1)r.splice(r.indexOf(d.v),1);else r.push(d.v);A[k]=r}go(cur);return}
  if(d.nps){A.nps=+d.nps;b.parentNode.querySelectorAll("button").forEach(c=>c.classList.toggle("on",c===b));upd();return}
  if(d.copy){navigator.clipboard&&navigator.clipboard.writeText(d.copy).then(()=>{b.textContent="Скопировано"}).catch(()=>{b.textContent="Выделите код"});return}
  if(b.id==="send"){
