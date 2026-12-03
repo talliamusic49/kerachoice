@@ -5,6 +5,9 @@
  */
 const EMAIL = 'opros.ipr@gmail.com';
 const SHEET = 'Ответы';
+/** Таблица «Опрос No Frizz — ответы» на opros.ipr@gmail.com */
+const SS_ID = '1oy9VGMv237PxXnvmq-5DSyzW9zQ7WLrDEBnMT4fiD0U';
+function ss_() { return SpreadsheetApp.openById(SS_ID); }
 
 const PRODUCTS = ['Smoothing Shampoo','Scalp Balance Shampoo','Keratin Care Conditioner','Weightless Conditioner','Smooth Finish',
   'Salt Off Shampoo','Wind & Wave Control','After Sun Rescue Mask','Sun Shield Spray','Sun Glow Body Butter','Tropic Breeze Body Mist',
@@ -85,7 +88,7 @@ function save_(d) {
 }
 
 function sheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = ss_();
   let sh = ss.getSheetByName(SHEET);
   if (!sh) {
     sh = ss.insertSheet(SHEET);
@@ -105,7 +108,7 @@ function clean_(v) {
 function letter_(o) {
   const lines = COLS.slice(1).map(c => [c[0], clean_(c[1](o))]).filter(r => r[1] !== '' && r[1] !== null);
   return 'Новый анонимный ответ в опросе No Frizz Home Care\n\n' + lines.map(r => r[0] + ': ' + r[1]).join('\n') +
-    '\n\nВсе ответы: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl();
+    '\n\nВсе ответы: ' + ss_().getUrl();
 }
 
 function page_(title, text) {
